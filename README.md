@@ -22,7 +22,13 @@ Each station has bench notes with the theory, a quiz and the sources. There is a
 
 ## Use it offline
 
-Download `index.html` and open it in a browser. The whole lab is in that one file.
+Download `labs/cardiac-lab.html` and open it in a browser. The whole lab is in that one file.
+
+## Files
+
+- `index.html`: the home page, with its films in `films/`
+- `labs/cardiac-lab.html`: the lab
+- `credits.html`: the sources and licences of the 3D heart and the real images
 
 ## For education only
 
