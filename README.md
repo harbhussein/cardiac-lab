@@ -2,7 +2,7 @@
 
 A free interactive lab for learning cardiac imaging, in English and French. It runs in the browser, with nothing to install.
 
-By Hussein Harb, PhD.
+By Hussein Harb, PhD and Shakib Youssef, Eng.
 
 ![The Cardiac Lab](preview.jpg)
 
