@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="author" content="Hussein Harb, PhD">
-<!-- Copyright 2026 Hussein Harb, PhD. Licence: CC BY-NC 4.0, except the 3D heart and the real human images, which keep their own licences: see ../credits.html. For education only. -->
+<meta name="author" content="Hussein Harb, PhD and Shakib Youssef, Eng.">
+<!-- Copyright 2026 Hussein Harb, PhD and Shakib Youssef, Eng. Licence: CC BY-NC 4.0, except the 3D heart and the real human images, which keep their own licences: see ../credits.html. For education only. -->
 <script>document.documentElement.setAttribute("data-theme","dark");</script>
 <title>Cardiac Lab</title>
 <meta property="og:title" content="Cardiac Lab">
@@ -2475,7 +2475,7 @@ html:lang(fr) #eduNote .en,html:not(:lang(fr)) #eduNote .fr{display:none}
 (function(){
   var brand=document.querySelector('.brand'); if(!brand) return;
   var p=document.createElement('p'); p.id='eduNote';
-  p.innerHTML='<span class="long">Hussein Harb, PhD<br></span><span class="en">For education only<span class="long">, not for clinical use</span></span><span class="fr">Usage pédagogique<span class="long">, non clinique</span></span> <a href="../index.html"><span class="en">Home</span><span class="fr">Accueil</span></a> · <a href="../credits.html"><span class="en">Image credits</span><span class="fr">Crédits des images</span></a>';
+  p.innerHTML='<span class="long">Hussein Harb, PhD<br>Shakib Youssef, Eng.<br></span><span class="en">For education only<span class="long">, not for clinical use</span></span><span class="fr">Usage pédagogique<span class="long">, non clinique</span></span> <a href="../index.html"><span class="en">Home</span><span class="fr">Accueil</span></a> · <a href="../credits.html"><span class="en">Image credits</span><span class="fr">Crédits des images</span></a>';
   brand.appendChild(p);
   if(!/^http/.test(location.protocol)) p.querySelectorAll('a').forEach(function(x){x.hidden=true;}); /* downloaded copy: the credits are in the bench notes */
   var want=(location.search.match(/[?&]lang=(en|fr)/)||[])[1], btn=document.getElementById('langBtn');
