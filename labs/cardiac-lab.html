@@ -2005,23 +2005,7 @@ PG.name = PG.name || ''; PG.st = PG.st || {}; PG.exams = PG.exams || [];
 const pst = id => (PG.st[id] = PG.st[id] || { seen: 0, quiz: {}, drills: 0, named: 0, fixed: 0 });
 let cloud = null, cloudT = 0, dlNS = null;
 const psave = () => { PG.t = Date.now(); try { localStorage.setItem(PKEY, JSON.stringify(PG)); } catch (e) { } if (cloud) { clearTimeout(cloudT); cloudT = setTimeout(() => { cloud.set({ t: PG.t, json: JSON.stringify(PG) }).catch(() => {}); }, 800); } };
-(async () => {
-  try {
-    if (!window.claude || !window.claude.use) return;
-    window.claude.use('downloads').then(ns => { dlNS = ns; }).catch(() => {});
-    const [db, u] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
-    if (!db || !u) return;
-    const id = await u.id(); if (!id) return;
-    const ref = db.doc('data/users/' + id + '/progress'), snap = await ref.get();
-    if (snap.exists) {
-      const r = snap.data();
-      if ((r.t || 0) > (PG.t || 0)) { try { const o = JSON.parse(r.json); for (const k of Object.keys(PG)) delete PG[k]; Object.assign(PG, { name: '', st: {}, exams: [] }, o); localStorage.setItem(PKEY, JSON.stringify(PG)); } catch (e) { /* keep local */ } }
-      cloud = ref;
-      if ((PG.t || 0) > (r.t || 0)) psave();
-    } else if (!(snap.metadata && snap.metadata.fromCache)) { cloud = ref; if (Object.keys(PG.st).length || PG.exams.length) psave(); }
-    if (typeof progRender === 'function' && document.getElementById('progress') && !document.getElementById('progress').hidden) progRender();
-  } catch (e) { /* no store: this browser only */ }
-})();
+
 
 /* ---------- rail ---------- */
 function buildRail() {
@@ -2444,8 +2428,7 @@ $('progress').addEventListener('click', async e => {
   if (a === 'clear') { if (b.dataset.sure) { PG.st = {}; PG.exams = []; psave(); progRender(); } else { b.dataset.sure = 1; b.textContent = tr(L('Click again to clear', 'Cliquez encore pour effacer')); } }
 });
 
-/* ---------- reload safety (claude.hot) ---------- */
-function snap() { try { window.claude?.hot?.snapshot?.(() => ({ id: cur.id, S, LANG, tab })); } catch (e) { } }
+function snap() { }
 function boot(d) {
   if (!GL3.init()) $('nogl').hidden = false;
   const VW = [['cut', L('Cut', 'Coupe')], ['front', L('Front', 'Face')], ['lao', L('LAO', 'OAG')], ['back', L('Back', 'Dos')], ['below', L('Below', 'Dessous')]];
@@ -2458,7 +2441,7 @@ function boot(d) {
   if (d && d.id && STATIONS.some(s => s.id === d.id)) { LANG = d.LANG || 'en'; cur = STATIONS.find(s => s.id === d.id); S = { ...BASE, ...cur.def, ...(d.S || {}) }; load(d.id, true); tab = d.tab || 0; buildTabs(); }
   else load(location.hash && STATIONS.some(s => '#' + s.id === location.hash) ? location.hash.slice(1) : 's01');
 }
-window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+boot({});
 }
 
 
