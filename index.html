@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cardiac Lab</title>
 <meta name="description" content="A free interactive lab for cardiac imaging: anatomy on a real human heart in 3D, echo, scintigraphy, MRI and CT, a digital twin, European and US guidelines, and cases. English and French.">
-<meta name="author" content="Hussein Harb, PhD and Shakib Youssef, Eng.">
+<meta name="author" content="Hussein Harb, PhD">
 <meta property="og:title" content="Cardiac Lab">
 <meta property="og:description" content="A free interactive lab for cardiac imaging. One heart, and every way to see it.">
 <script>/* old links such as ./#s08 pointed at the lab itself */ if (/^#s\d\d$/.test(location.hash)) location.replace('labs/cardiac-lab.html' + location.hash);</script>
@@ -59,7 +59,6 @@ html[lang=en] .lab .nm[data-l=fr],html[lang=fr] .lab .nm[data-l=en]{display:none
 .soon{color:var(--soft)}
 .open{background:var(--act);color:#fff;text-decoration:none;font-weight:650;padding:12px 22px;border-radius:8px}
 .open:hover{background:var(--act2)}
-.dl{font-weight:600;padding:10px 0;text-underline-offset:4px}
 .more{background:var(--box2);margin-top:72px;padding:56px 0 60px}
 .more .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px}
 .more h2{font-size:27px;line-height:1.15;letter-spacing:-.015em;margin:0 0 14px}
@@ -90,7 +89,7 @@ footer p{margin:0 0 6px}
 </head>
 <body>
 <div class="wrap">
-<header><div class="id"><b>Cardiac Lab</b><span class="by"><span data-l="en">By</span><span data-l="fr">Par</span> Hussein Harb, PhD and Shakib Youssef, Eng. </span></div><button id="lang" type="button" lang="fr">Français</button></header>
+<header><div class="id"><b>Cardiac Lab</b><span class="by"><span data-l="en">By</span><span data-l="fr">Par</span> Hussein Harb, PhD</span></div><button id="lang" type="button" lang="fr">Français</button></header>
 <main>
 <div class="intro">
 <h1><span data-l="en">One heart.<br>Every way to see it.</span><span data-l="fr">Un seul cœur.<br>Toutes les façons de le voir.</span></h1>
@@ -177,7 +176,7 @@ footer p{margin:0 0 6px}
 
 <div class="whole"><b><span data-l="en">The whole lab</span><span data-l="fr">Le labo complet</span></b>
 <p><span data-l="en">All 27 stations are in one lab. You can move between the parts once you are inside.</span><span data-l="fr">Les 27 stations sont dans un seul labo. Une fois dedans, vous passez librement d’une partie à l’autre.</span></p>
-<div class="go"><a class="open" href="labs/cardiac-lab.html"><span data-l="en">Open the Cardiac Lab</span><span data-l="fr">Ouvrir le labo cardiaque</span></a><a class="dl" href="labs/cardiac-lab.html" download><span data-l="en">Download for offline use</span><span data-l="fr">Télécharger (hors ligne)</span></a></div></div>
+<div class="go"><a class="open" href="labs/cardiac-lab.html"><span data-l="en">Open the Cardiac Lab</span><span data-l="fr">Ouvrir le labo cardiaque</span></a></div></div>
 </div>
 </main>
 </div>
@@ -229,7 +228,7 @@ function setLang(l) {
   lang = l; html.lang = l;
   $('lang').textContent = l === 'en' ? 'Français' : 'English'; $('lang').lang = l === 'en' ? 'fr' : 'en';
   $('cap').textContent = CAP[view][l === 'fr' ? 1 : 0]; names();
-  document.querySelectorAll('a[href^="labs/"]:not([download])').forEach(function (a) { var h = a.getAttribute('href').split('#'); a.setAttribute('href', h[0].split('?')[0] + '?lang=' + l + (h[1] ? '#' + h[1] : '')); });
+  document.querySelectorAll('a[href^="labs/"]').forEach(function (a) { var h = a.getAttribute('href').split('#'); a.setAttribute('href', h[0].split('?')[0] + '?lang=' + l + (h[1] ? '#' + h[1] : '')); });
   try { localStorage.setItem('mplabs.lang', l); } catch (e) { }
 }
 document.querySelectorAll('.lab h2 button').forEach(function (b) { b.onclick = function () {
