@@ -20,10 +20,6 @@ By Hussein Harb, PhD and Shakib Youssef, Eng.
 
 Each station has bench notes with the theory, a quiz and the sources. There is also an exam mode, and your progress stays in your browser.
 
-## Use it offline
-
-Download `labs/cardiac-lab.html` and open it in a browser. The whole lab is in that one file.
-
 ## Files
 
 - `index.html`: the home page, with its films in `films/`
