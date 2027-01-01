@@ -201,7 +201,6 @@ footer p{margin:0 0 6px}
 <div class="wrap"><footer>
 <p data-l="en">Free to share and adapt for non-commercial teaching, with credit (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>). The 3D heart and the real human images keep <a href="credits.html">their own licences</a>.</p>
 <p data-l="fr">Partage et adaptation libres pour l’enseignement non commercial, avec mention de l’auteur (<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr">CC BY-NC 4.0</a>). Le cœur 3D et les vraies images humaines gardent <a href="credits.html">leurs propres licences</a>.</p>
-<p id="err" hidden><a><span data-l="en">Report an error or suggest an improvement</span><span data-l="fr">Signaler une erreur ou proposer une amélioration</span></a></p>
 </footer></div>
 
 <script>
@@ -237,12 +236,6 @@ document.querySelectorAll('.lab h2 button').forEach(function (b) { b.onclick = f
   film(shut ? 'all' : id);
 }; });
 $('lang').onclick = function () { setLang(lang === 'en' ? 'fr' : 'en'); };
-/* On github.io, work out the repository address so the error link needs no setup. */
-(function () {
-  var m = location.hostname.match(/^([^.]+)\.github\.io$/i); if (!m) return;
-  var repo = location.pathname.split('/')[1] || ''; if (!repo || /\.html$/.test(repo)) repo = location.hostname;
-  $('err').querySelector('a').href = 'https://github.com/' + m[1] + '/' + repo + '/issues/new'; $('err').hidden = false;
-})();
 var l0 = null; try { l0 = localStorage.getItem('mplabs.lang'); } catch (e) { }
 setLang(l0 || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en'));
 film('all');
